@@ -6,12 +6,14 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
 
-class DashboardController extends AbstractController
+final class DashboardController extends AbstractController
 {
     #[Route('/dashboard', name: 'app_dashboard')]
     public function index(): Response
     {
-        // This message will only be seen if authentication is successful
-        return new Response("✅ Welcome to the Dashboard! (Protected Area)");
+       # return new Response("Welcome to the dashboard! (Protected Area)");
+       return $this->render('dashboard/index.html.twig', [
+            'controller_name' => 'DashboardController',
+        ]);
     }
 }
